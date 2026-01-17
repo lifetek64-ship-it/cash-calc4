@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Staff Management System - 2026</title>
+    <style>
+        :root {
+            --primary: #1b1464;
+            --secondary: #009432;
+            --accent: #ea2027;
+            --bg: #dfe6e9;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 4px solid var(--primary);
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .form-section {
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .button-group {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-entry { background: #009432; }
+        .btn-search { background: #0652dd; }
+        .btn-update { background: #f1c40f; color: #000; }
+        .btn-delete { background: #ea2027; }
+        .btn-print { background: #8e44ad; }
+        .btn-reset { background: #7f8c8d; }
+
+        button:hover { opacity: 0.8; transform: scale(1.02); }
+
+        /* Profile Preview */
+        .profile-view {
+            background: #f9f9f9;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .photo-box {
+            width: 120px;
+            height: 140px;
+            border: 2px solid #ccc;
+            margin: 0 auto 15px;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Table */
+        .table-section {
+            margin-top: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th { background: var(--primary); color: white; }
+
+        .status-active { color: green; font-weight: bold; }
+        .status-inactive { color: red; font-weight: bold; }
+
+        @media print {
+            body * { visibility: hidden; }
+            .profile-view, .profile-view * { visibility: visible; }
+            .profile-view { position: absolute; left: 0; top: 0; width: 100%; border: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Staff Management Database 2026</h1>
+        <p>Permanently Secure Offline Storage</p>
+    </div>
+
+    <div class="main-grid">
+        <!-- Input Form -->
+        <div class="form-section">
+            <h3>Staff Registration Form</h3>
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>Employee ID</label>
+                    <input type="text" id="empId" placeholder="e.g. 1001">
+                </div>
+                <div class="input-group">
+                    <label>Employee Name</label>
+                    <input type="text" id="empName" placeholder="Full Name">
+                </div>
+                <div class="input-group">
+                    <label>Mobile Number</label>
+                    <input type="text" id="mobile" placeholder="017XX-XXXXXX">
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="name@mail.com">
+                </div>
+                <div class="input-group">
+                    <label>Status</label>
+                    <select id="status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Designation</label>
+                    <input type="text" id="designation" placeholder="Job Title">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-entry" onclick="addEmployee()">Entry</button>
+                <button class="btn-search" onclick="searchEmployee()">Search</button>
+                <button class="btn-update" onclick="updateEmployee()">Update</button>
+                <button class="btn-delete" onclick="deleteEmployee()">Delete</button>
+                <button class="btn-print" onclick="window.print()">Print</button>
+                <button class="btn-reset" onclick="resetForm()">Reset</button>
+            </div>
+        </div>
+
+        <!-- ID Card Preview -->
+        <div class="profile-view">
+            <h3>Preview Profile</h3>
+            <div id="printArea">
+                <div class="photo-box">PHOTO</div>
+                <h2 id="viewName">----</h2>
+                <p><strong>ID:</strong> <span id="viewId">----</span></p>
+                <p><strong>Mobile:</strong> <span id="viewMobile">----</span></p>
+                <p><strong>Email:</strong> <span id="viewEmail">----</span></p>
+                <p><strong>Rank:</strong> <span id="viewRank">----</span></p>
+                <p><strong>Status:</strong> <span id="viewStatus">----</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-section">
+        <h3>Employee Directory</h3>
+        <table id="empTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Mobile</th>
+                    <th>Email</th>
+                    <th>Designation</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Rows load here -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // আপনার দেওয়া ১০ জন মানুষের তথ্য ডিফল্ট হিসেবে
+    const defaultData = [
+        { id: "1001", name: "আবুল কাশেম", mobile: "০১৭১২-৩৪৫৬৭৮", email: "abul.k@mail.com", designation: "Manager", status: "Active" },
+        { id: "1002", name: "নুসরাত জাহান", mobile: "০১৮২৩-৪৫৬৭৮৯", email: "nusrat.j@mail.com", designation: "Accountant", status: "Active" },
+        { id: "1003", name: "রফিকুল ইসলাম", mobile: "০১৯৩৪-৫৬৭৮৯০", email: "rafiq.i@mail.com", designation: "HR Officer", status: "Active" },
+        { id: "1004", name: "শারমিন আক্তার", mobile: "০১৬৪৫-৬৭৮৯০১", email: "sharmin.a@mail.com", designation: "Developer", status: "Inactive" },
+        { id: "1005", name: "তানভীর আহমেদ", mobile: "০১৫৫৬-৭৮৯০১২", email: "tanvir.a@mail.com", designation: "Sales", status: "Active" },
+        { id: "1006", name: "আনিকা তাবাসসুম", mobile: "০১৭৬৭-৮৯০১২৩", email: "anika.t@mail.com", designation: "Designer", status: "Active" },
+        { id: "1007", name: "কামরুল হাসান", mobile: "০১৮৭৮-৯০১২৩৪", email: "kamrul.h@mail.com", designation: "Driver", status: "Active" },
+        { id: "1008", name: "ফারহানা ইসলাম", mobile: "০১৯৮৯-০১২৩৪৫", email: "farhana.i@mail.com", designation: "Support", status: "Active" },
+        { id: "1009", name: "মেহেদী হাসান", mobile: "০১৬৯০-১২৩৪৫৬", email: "mehedi.h@mail.com", designation: "Security", status: "Active" },
+        { id: "1010", name: "সাবিনা ইয়াসমিন", mobile: "০১৫০১-২৩৪৫৬৭", email: "sabina.y@mail.com", designation: "Admin", status: "Active" }
+    ];
+
+    // LocalStorage থেকে ডাটা নেওয়া, না থাকলে ডিফল্ট ডাটা ব্যবহার করা
+    let employees = JSON.parse(localStorage.getItem('staffSystemData'));
+    
+    if (!employees || employees.length === 0) {
+        employees = defaultData;
+        localStorage.setItem('staffSystemData', JSON.stringify(employees));
+    }
+
+    // টেবিল রেন্ডার করা
+    function renderTable() {
+        const tbody = document.querySelector("#empTable tbody");
+        tbody.innerHTML = "";
+        employees.forEach(emp => {
+            const row = `<tr>
+                <td>${emp.id}</td>
+                <td>${emp.name}</td>
+                <td>${emp.mobile}</td>
+                <td>${emp.email}</td>
+                <td>${emp.designation}</td>
+                <td class="${emp.status === 'Active' ? 'status-active' : 'status-inactive'}">${emp.status}</td>
+            </tr>`;
+            tbody.innerHTML += row;
+        });
+        localStorage.setItem('staffSystemData', JSON.stringify(employees));
+    }
+
+    // ১. ENTRY Function
+    function addEmployee() {
+        const id = document.getElementById('empId').value;
+        const name = document.getElementById('empName').value;
+
+        if(!id || !name) {
+            alert("Please provide ID and Name!");
+            return;
+        }
+
+        const newEmp = {
+            id: id,
+            name: name,
+            mobile: document.getElementById('mobile').value,
+            email: document.getElementById('email').value,
+            status: document.getElementById('status').value,
+            designation: document.getElementById('designation').value
+        };
+
+        employees.push(newEmp);
+        renderTable();
+        alert("Entry Successful!");
+        resetForm();
+    }
+
+    // ২. SEARCH Function
+    function searchEmployee() {
+        const id = document.getElementById('empId').value;
+        const emp = employees.find(e => e.id === id);
+
+        if (emp) {
+            document.getElementById('empName').value = emp.name;
+            document.getElementById('mobile').value = emp.mobile;
+            document.getElementById('email').value = emp.email;
+            document.getElementById('status').value = emp.status;
+            document.getElementById('designation').value = emp.designation;
+
+            // Preview View Update
+            document.getElementById('viewName').innerText = emp.name;
+            document.getElementById('viewId').innerText = emp.id;
+            document.getElementById('viewMobile').innerText = emp.mobile;
+            document.getElementById('viewEmail').innerText = emp.email;
+            document.getElementById('viewRank').innerText = emp.designation;
+            document.getElementById('viewStatus').innerText = emp.status;
+        } else {
+            alert("Employee Not Found!");
+        }
+    }
+
+    // ৩. UPDATE Function
+    function updateEmployee() {
+        const id = document.getElementById('empId').value;
+        const index = employees.findIndex(e => e.id === id);
+
+        if (index !== -1) {
+            employees[index] = {
+                id: id,
+                name: document.getElementById('empName').value,
+                mobile: document.getElementById('mobile').value,
+                email: document.getElementById('email').value,
+                status: document.getElementById('status').value,
+                designation: document.getElementById('designation').value
+            };
+            renderTable();
+            alert("Update Successful!");
+        } else {
+            alert("Search the Employee first to Update!");
+        }
+    }
+
+    // ৪. DELETE Function
+    function deleteEmployee() {
+        const id = document.getElementById('empId').value;
+        const index = employees.findIndex(e => e.id === id);
+
+        if (index !== -1) {
+            if(confirm("Are you sure you want to delete this record?")) {
+                employees.splice(index, 1);
+                renderTable();
+                resetForm();
+                alert("Deleted Successfully!");
+            }
+        } else {
+            alert("Enter valid ID to Delete!");
+        }
+    }
+
+    // ৫. RESET Function
+    function resetForm() {
+        document.getElementById('empId').value = "";
+        document.getElementById('empName').value = "";
+        document.getElementById('mobile').value = "";
+        document.getElementById('email').value = "";
+        document.getElementById('designation').value = "";
+        document.getElementById('status').value = "Active";
+    }
+
+    // প্রাথমিক লোড
+    window.onload = renderTable;
+</script>
+
+</body>
+</html>
